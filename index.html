@@ -38,6 +38,7 @@
   </div>
   <div class="barra"><div id="barraGasto"></div></div>
   <p class="nota" id="textoGasto">Llevas 0% de tu ingreso gastado.</p>
+  <p class="nota" id="textoPresupuesto"></p>
 </section>
 
 <section class="card">
@@ -46,26 +47,36 @@
     <label>Fecha
       <input type="date" id="fecha" required>
     </label>
-    <label>Monto
+    <label><span id="etiquetaMonto">Monto</span>
       <input type="number" id="monto" placeholder="0.00" min="0.01" step="0.01" inputmode="decimal" required>
     </label>
     <label>Categoría
-      <select id="categoria">
-        <option>Casa</option>
-        <option>Gasolina</option>
-        <option>Colegiaturas</option>
-        <option>Pensión</option>
-        <option>Comida</option>
-        <option>Restaurantes</option>
-        <option>AMEX</option>
-        <option>BBVA</option>
-        <option>Portugal 2027</option>
-        <option>Otros</option>
-      </select>
+      <select id="categoria"></select>
     </label>
     <label>Descripción
       <input type="text" id="descripcion" placeholder="Opcional" maxlength="80">
     </label>
+
+    <label class="check">
+      <input type="checkbox" id="esMSI">
+      Compra a meses sin intereses
+    </label>
+    <div class="msi oculto" id="bloqueMSI">
+      <label>Tarjeta
+        <select id="tarjetaMSI">
+          <option>AMEX</option>
+          <option>BBVA</option>
+        </select>
+      </label>
+      <label>Meses
+        <select id="mesesMSI">
+          <option>3</option><option>6</option><option>9</option>
+          <option>12</option><option>18</option><option>24</option>
+        </select>
+      </label>
+      <p class="nota" id="vistaMSI"></p>
+    </div>
+
     <p class="error" id="errorForm" role="alert"></p>
     <div class="acciones">
       <button type="submit" class="btn" id="btnGuardar">Guardar gasto</button>
@@ -77,13 +88,25 @@
 <section class="card portugal">
   <h2>🇵🇹 Portugal 2027</h2>
   <div class="barra azulejo"><div id="barraPortugal"></div></div>
-  <p id="textoPortugal">0%</p>
+  <p id="textoPortugal" class="pct">0%</p>
   <p class="nota" id="detallePortugal"></p>
 </section>
 
 <section class="card">
-  <h2>Por categoría</h2>
-  <ul class="categorias" id="listaCategorias"></ul>
+  <h2>🛟 Fondo de emergencia</h2>
+  <div class="barra fondo"><div id="barraFondo"></div></div>
+  <p id="textoFondo" class="pct">0%</p>
+  <p class="nota" id="detalleFondo"></p>
+</section>
+
+<section class="card">
+  <h2>Presupuesto vs. gasto</h2>
+  <div id="listaCategorias"></div>
+</section>
+
+<section class="card">
+  <h2>Compras a meses</h2>
+  <div id="listaMSI"></div>
 </section>
 
 <section class="card">
@@ -110,17 +133,24 @@
     <label>Ingreso mensual
       <input type="number" id="cfgIngreso" min="0" step="0.01" inputmode="decimal">
     </label>
-    <label>Meta para Portugal 2027
-      <input type="number" id="cfgMeta" min="0" step="0.01" inputmode="decimal" placeholder="100000">
-    </label>
-    <label>Mes del viaje
-      <input type="month" id="cfgViaje" min="2026-01">
+    <div class="rejilla">
+      <label>Meta Portugal 2027
+        <input type="number" id="cfgMeta" min="0" step="0.01" inputmode="decimal">
+      </label>
+      <label>Mes del viaje
+        <input type="month" id="cfgViaje" min="2026-01">
+      </label>
+    </div>
+    <label>Meta del fondo de emergencia
+      <input type="number" id="cfgMetaFondo" min="0" step="0.01" inputmode="decimal">
     </label>
     <fieldset class="presupuestos">
-      <legend>Presupuesto mensual por categoría</legend>
-      <div id="cfgPresupuestos" class="rejilla"></div>
+      <legend>Presupuesto mensual</legend>
+      <div id="cfgPresupuestos"></div>
+      <p class="balance" id="balancePresupuesto"></p>
     </fieldset>
     <button type="submit" class="btn">Guardar ajustes</button>
+    <button type="button" class="btn secundario" id="btnRestaurarExcel">Volver al presupuesto del Excel</button>
   </form>
   <div class="respaldo">
     <button type="button" class="btn secundario" id="btnExportar">Descargar respaldo</button>

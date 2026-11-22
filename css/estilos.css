@@ -118,7 +118,7 @@ main {
     linear-gradient(-45deg, transparent 45%, rgba(255,255,255,.55) 45% 55%, transparent 55%);
   background-size: 22px 22px;
 }
-#textoPortugal { font-size: 1.4rem; font-weight: 700; margin: 10px 0 0; }
+.pct { font-size: 1.4rem; font-weight: 700; margin: 10px 0 0; }
 
 .nota { color: var(--tenue); font-size: .9rem; margin: 8px 0 0; }
 
@@ -219,3 +219,34 @@ td small { display: block; color: var(--tenue); }
 .g-etiqueta { font-size: 11px; text-anchor: middle; fill: var(--tenue); }
 .g-etiqueta.actual { fill: var(--tinta); font-weight: 700; }
 .g-ingreso { stroke: var(--verde); stroke-width: 1.5; stroke-dasharray: 5 4; }
+
+/* Fondo de emergencia */
+.barra.fondo { height: 22px; border-radius: 4px; }
+.barra.fondo > div { background: var(--verde); }
+
+/* Compras a meses en el formulario */
+label.check { display: flex; align-items: center; gap: 10px; color: var(--tinta); font-size: .95rem; cursor: pointer; }
+label.check input { width: 20px; height: 20px; accent-color: var(--azul); }
+.msi { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: var(--azul-claro); border-radius: 10px; padding: 10px 12px; }
+.msi.oculto { display: none; }
+.msi .nota { grid-column: 1 / -1; margin: 0; color: var(--tinta); }
+
+/* Presupuesto por grupos */
+.grupo + .grupo { margin-top: 18px; }
+.grupo-titulo { cursor: pointer; list-style: none; display: flex; justify-content: space-between; font-weight: 700; padding-bottom: 6px; margin-bottom: 8px; border-bottom: 2px solid var(--linea); }
+.grupo-titulo small { font-weight: 400; color: var(--tenue); }
+.sub { font-weight: 600; color: var(--tinta); margin: 12px 0 6px; font-size: .9rem; }
+.sub:first-child { margin-top: 0; }
+.balance { margin: 12px 0 0; font-size: .9rem; color: var(--tinta); }
+
+/* Lista de compras a meses */
+.lista-msi { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.lista-msi .fila { display: flex; justify-content: space-between; }
+.lista-msi .detalle { color: var(--tenue); font-size: .82rem; }
+.pasos { display: flex; gap: 4px; margin: 6px 0 4px; }
+.pasos i { flex: 1; height: 8px; border-radius: 4px; background: var(--azul-claro); }
+.pasos i.hecho { background: var(--azul); }
+.grupo-titulo::-webkit-details-marker { display: none; }
+.grupo-titulo > span:first-child::before { content: "▸ "; color: var(--tenue); }
+.grupo[open] .grupo-titulo > span:first-child::before { content: "▾ "; }
+.grupo:not([open]) .grupo-titulo { margin-bottom: 0; }
