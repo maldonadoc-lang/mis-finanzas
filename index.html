@@ -22,26 +22,32 @@
 
 <main>
 
-<section class="card resumen">
-  <h2>Resumen del mes</h2>
-  <div class="indicador">
-    <span>Ingreso</span>
-    <strong id="ingreso">$0</strong>
-  </div>
-  <div class="indicador">
-    <span>Gastado</span>
-    <strong id="gastado">$0</strong>
-  </div>
-  <div class="indicador grande">
-    <span>Disponible</span>
-    <strong id="disponible">$0</strong>
-  </div>
+<section class="card resumen" id="inicio">
+  <p class="resumen-etiqueta">Disponible este mes</p>
+  <strong class="disponible" id="disponible">$0</strong>
+  <p class="resumen-nota" id="textoGasto">Llevas 0% de tu ingreso gastado.</p>
   <div class="barra"><div id="barraGasto"></div></div>
-  <p class="nota" id="textoGasto">Llevas 0% de tu ingreso gastado.</p>
-  <p class="nota" id="textoPresupuesto"></p>
+  <div class="resumen-stats">
+    <div class="stat">
+      <span>Ingreso</span>
+      <strong id="ingreso">$0</strong>
+    </div>
+    <div class="stat">
+      <span>Gastado</span>
+      <strong id="gastado">$0</strong>
+    </div>
+  </div>
+  <div class="excedidas oculto" id="bloqueExcedidas">
+    <p class="excedidas-titulo">Sobre presupuesto</p>
+    <div class="chips" id="textoPresupuesto"></div>
+  </div>
+  <div class="acciones-rapidas">
+    <button type="button" class="btn btn-nuevo" id="btnNuevoGasto" aria-expanded="false" aria-controls="seccionGasto">+ Nuevo gasto</button>
+    <button type="button" class="btn btn-ver" data-ir="presupuesto">Ver presupuesto</button>
+  </div>
 </section>
 
-<section class="card">
+<section class="card oculto" id="seccionGasto">
   <h2 id="tituloForm">Nuevo gasto</h2>
   <form id="formGasto" novalidate>
     <label>Fecha
@@ -99,7 +105,7 @@
   <p class="nota" id="detalleFondo"></p>
 </section>
 
-<section class="card">
+<section class="card" id="presupuesto">
   <h2>Presupuesto vs. gasto</h2>
   <div id="listaCategorias"></div>
 </section>
@@ -115,7 +121,7 @@
   <p class="nota" id="notaGrafica"></p>
 </section>
 
-<section class="card">
+<section class="card" id="movimientos">
   <h2>Movimientos</h2>
   <div class="tabla-scroll">
     <table>
@@ -127,7 +133,7 @@
   </div>
 </section>
 
-<section class="card">
+<section class="card" id="ajustes">
   <h2>Ajustes</h2>
   <form id="formAjustes">
     <label>Ingreso mensual
@@ -161,6 +167,13 @@
 </section>
 
 </main>
+
+<nav class="nav-inferior" aria-label="Secciones">
+  <button type="button" class="activo" data-ir="inicio"><span aria-hidden="true">⌂</span>Inicio</button>
+  <button type="button" data-ir="movimientos"><span aria-hidden="true">≡</span>Movimientos</button>
+  <button type="button" data-ir="presupuesto"><span aria-hidden="true">◔</span>Presupuesto</button>
+  <button type="button" data-ir="ajustes"><span aria-hidden="true">⚙</span>Ajustes</button>
+</nav>
 
 <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 

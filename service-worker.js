@@ -1,6 +1,6 @@
 // Cambia el número de versión cada vez que modifiques algún archivo,
 // así el celular descarga la versión nueva.
-const CACHE_NAME = "mis-finanzas-v4";
+const CACHE_NAME = "mis-finanzas-v5";
 
 const archivos = [
   "./",
