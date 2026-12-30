@@ -42,6 +42,7 @@ let editando = null;   // { id } para un gasto normal o { grupo } para una compr
 const $ = (id) => document.getElementById(id);
 const dinero = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" });
 const dineroCorto = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", notation: "compact", maximumFractionDigits: 1 });
+const dineroResumen = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 });
 
 // ---------- Almacenamiento ----------
 function cargar() {
@@ -94,6 +95,11 @@ function nombreMes(ym) {
   const [a, m] = ym.split("-").map(Number);
   const t = new Date(a, m - 1, 1).toLocaleDateString("es-MX", { month: "long", year: "numeric" });
   return t.charAt(0).toUpperCase() + t.slice(1);
+}
+function nombreMesCorto(ym) {
+  const [a, m] = ym.split("-").map(Number);
+  const t = new Date(a, m - 1, 1).toLocaleDateString("es-MX", { month: "short" }).replace(".", "");
+  return `${t.charAt(0).toUpperCase() + t.slice(1)} ${a}`;
 }
 function fechaCorta(iso) {
   const [a, m, d] = iso.split("-").map(Number);
@@ -179,6 +185,13 @@ function guardarGasto(evento) {
 
 function nuevoId() { return crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()); }
 
+function mostrarFormulario(abrir) {
+  $("seccionGasto").classList.toggle("oculto", !abrir);
+  $("btnNuevoGasto").setAttribute("aria-expanded", String(abrir));
+  $("btnNuevoGasto").textContent = abrir ? "Cerrar formulario" : "+ Nuevo gasto";
+  if (abrir) $("seccionGasto").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 function editarGasto(id) {
   const g = datos.gastos.find((x) => x.id === id);
   if (!g) return;
@@ -203,7 +216,7 @@ function editarGasto(id) {
   actualizarBloqueMSI();
   $("btnGuardar").textContent = "Guardar cambios";
   $("btnCancelar").classList.remove("oculto");
-  $("formGasto").scrollIntoView({ behavior: "smooth", block: "center" });
+  mostrarFormulario(true);
 }
 
 function eliminarGasto(id) {
@@ -230,6 +243,7 @@ function limpiarFormulario() {
   $("tituloForm").textContent = "Nuevo gasto";
   $("btnGuardar").textContent = "Guardar gasto";
   $("btnCancelar").classList.add("oculto");
+  mostrarFormulario(false);
   actualizarBloqueMSI();
   mostrarError("");
 }
@@ -328,23 +342,30 @@ function pintar() {
   const mes = calcularMes(mesVista);
   const disponible = ingreso - mes.total;
 
-  $("mesActual").textContent = nombreMes(mesVista);
-  $("ingreso").textContent = dinero.format(ingreso);
-  $("gastado").textContent = dinero.format(mes.total);
-  $("disponible").textContent = dinero.format(disponible);
+  $("mesActual").textContent = nombreMesCorto(mesVista);
+  $("ingreso").textContent = dineroResumen.format(ingreso);
+  $("gastado").textContent = dineroResumen.format(mes.total);
+  $("disponible").textContent = dineroResumen.format(disponible);
   $("disponible").classList.toggle("negativo", disponible < 0);
 
   const pct = ingreso > 0 ? (mes.total / ingreso) * 100 : 0;
   $("barraGasto").style.width = Math.min(pct, 100) + "%";
   $("barraGasto").classList.toggle("alerta", pct > 90);
   $("textoGasto").textContent = disponible < 0
-    ? `Te pasaste por ${dinero.format(-disponible)} este mes.`
+    ? `Te pasaste por ${dineroResumen.format(-disponible)} este mes.`
     : `Llevas ${pct.toFixed(0)}% de tu ingreso gastado (incluye lo que apartas para ahorro).`;
 
   const excedidas = CATEGORIAS.filter((c) => presupuestos[c] && (mes.porCategoria[c] || 0) > presupuestos[c]);
-  $("textoPresupuesto").textContent = excedidas.length
-    ? `Sobre presupuesto: ${excedidas.join(", ")}.`
-    : "";
+  const nombreCorto = {
+    "Mantenimiento de casa": "Casa",
+    "Mantenimiento del auto": "Auto",
+    "Pago AMEX": "AMEX",
+    "Pago BBVA": "BBVA"
+  };
+  $("bloqueExcedidas").classList.toggle("oculto", !excedidas.length);
+  $("textoPresupuesto").innerHTML = excedidas
+    .map((c) => `<span class="chip"><i></i>${escapar(nombreCorto[c] || c)}</span>`)
+    .join("");
 
   pintarMetas();
   pintarCategorias(mes);
@@ -578,6 +599,16 @@ function avisar(msg) {
 
 // ---------- Eventos ----------
 $("formGasto").addEventListener("submit", guardarGasto);
+$("btnNuevoGasto").addEventListener("click", () => {
+  const abrir = $("seccionGasto").classList.contains("oculto");
+  if (!abrir && editando) limpiarFormulario();
+  else mostrarFormulario(abrir);
+  if (abrir) $("monto").focus({ preventScroll: true });
+});
+document.querySelectorAll("[data-ir]").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll(".nav-inferior button").forEach((n) => n.classList.toggle("activo", n.dataset.ir === b.dataset.ir));
+  $(b.dataset.ir).scrollIntoView({ behavior: "smooth", block: "start" });
+}));
 $("btnCancelar").addEventListener("click", limpiarFormulario);
 ["esMSI", "mesesMSI", "tarjetaMSI", "monto", "fecha"].forEach((id) => $(id).addEventListener("input", actualizarBloqueMSI));
 $("esMSI").addEventListener("change", actualizarBloqueMSI);
