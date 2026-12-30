@@ -250,3 +250,112 @@ label.check input { width: 20px; height: 20px; accent-color: var(--azul); }
 .grupo-titulo > span:first-child::before { content: "▸ "; color: var(--tenue); }
 .grupo[open] .grupo-titulo > span:first-child::before { content: "▾ "; }
 .grupo:not([open]) .grupo-titulo { margin-bottom: 0; }
+
+/* ===== Rediseño azul (v5) ===== */
+body { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 84px); }
+.encabezado {
+  background: linear-gradient(135deg, #0b3f6e, #12649f);
+  box-shadow: 0 4px 18px rgba(11, 63, 110, .22);
+}
+.encabezado h1 { font-size: 1.08rem; letter-spacing: -.01em; }
+#mesActual { min-width: 5.2em; white-space: nowrap; }
+.btn-icono { width: 32px; height: 32px; flex: 0 0 auto; }
+main { padding: 14px 14px 22px; gap: 14px; }
+.card {
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 3px 14px rgba(22, 34, 46, .05);
+  scroll-margin-top: 84px;
+}
+.card h2 { font-size: 1.08rem; letter-spacing: -.01em; }
+
+.resumen {
+  background: linear-gradient(145deg, #0b3f6e, #12649f);
+  border: 0;
+  color: #fff;
+  box-shadow: 0 10px 26px rgba(11, 63, 110, .28);
+}
+.resumen-etiqueta {
+  margin: 0;
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  opacity: .78;
+}
+.disponible {
+  display: block;
+  font-size: clamp(2.35rem, 11vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -.035em;
+  font-variant-numeric: tabular-nums;
+  margin-top: 4px;
+}
+.disponible.negativo { color: #ffd9d0; }
+.resumen-nota { margin: 6px 0 0; font-size: .94rem; opacity: .9; }
+.resumen .barra { height: 9px; background: rgba(255,255,255,.25); border-radius: 99px; margin-top: 16px; }
+.resumen .barra > div { background: #7fd1a8; border-radius: 99px; }
+.resumen .barra > div.alerta { background: #ff7a59; }
+.resumen .barra > div.cuidado { background: var(--amarillo); }
+.resumen-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.stat {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+.stat span { display: block; font-size: .82rem; opacity: .82; }
+.stat strong { display: block; font-size: 1.18rem; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.excedidas { margin-top: 16px; }
+.excedidas-titulo { margin: 0 0 8px; font-size: .86rem; font-weight: 700; opacity: .92; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #fff;
+  color: #24384a;
+  border-radius: 99px;
+  padding: 7px 11px;
+  font-size: .84rem;
+  font-weight: 600;
+}
+.chip i { width: 7px; height: 7px; border-radius: 50%; background: #d9482f; flex: 0 0 auto; }
+.acciones-rapidas { display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px; margin-top: 18px; }
+.acciones-rapidas .btn { border-radius: 14px; padding: 14px 12px; }
+.btn-nuevo { background: #fff; color: #0b3f6e; }
+.btn-ver { background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+
+input, select { border-radius: 13px; padding: 12px 13px; }
+.btn { border-radius: 14px; padding: 13px 16px; }
+
+.nav-inferior {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: color-mix(in srgb, var(--papel) 94%, transparent);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--linea);
+  padding: 8px 6px calc(env(safe-area-inset-bottom, 0px) + 9px);
+}
+.nav-inferior button {
+  font: inherit;
+  background: none;
+  border: 0;
+  color: var(--tenue);
+  font-size: .72rem;
+  font-weight: 600;
+  padding: 4px 2px;
+  cursor: pointer;
+}
+.nav-inferior button span { display: block; font-size: 1.15rem; line-height: 1.25; }
+.nav-inferior button.activo { color: var(--azul); }
+.aviso { bottom: calc(env(safe-area-inset-bottom, 0px) + 92px); z-index: 11; }
+
+@media (max-width: 380px) {
+  .encabezado { padding-left: 14px; padding-right: 14px; gap: 8px; }
+  .encabezado h1 { font-size: 1rem; }
+  .acciones-rapidas { grid-template-columns: 1fr; }
+}
